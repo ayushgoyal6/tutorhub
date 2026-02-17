@@ -1,0 +1,301 @@
+.page {
+  padding: 50px 0;
+  min-height: calc(100vh - 160px);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero {
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero h2 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+  color: var(--dark-text);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 18px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.info {
+  display: grid;
+  gap: 12px;
+}
+
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.label {
+  font-weight: 800;
+  color: var(--dark-text);
+  margin-bottom: 6px;
+}
+
+.value {
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.form {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  display: grid;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--dark-text);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 14px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--input-bg);
+  color: var(--text-color) !important;
+  font-family: inherit;
+}
+
+/* Dark mode placeholder fixes */
+[data-theme="dark"] .form-group input::placeholder,
+[data-theme="dark"] .form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 1;
+}
+
+/* Dark mode input text fixes */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea,
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group textarea:focus,
+[data-theme="dark"] .form-group input:hover,
+[data-theme="dark"] .form-group textarea:hover,
+[data-theme="dark"] .form-group input.validation-invalid,
+[data-theme="dark"] .form-group textarea.validation-invalid,
+[data-theme="dark"] .form-group input.validation-valid,
+[data-theme="dark"] .form-group textarea.validation-valid {
+  color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  background-color: var(--input-bg) !important;
+}
+
+/* Force text color for all input states */
+[data-theme="dark"] .form-group input::selection,
+[data-theme="dark"] .form-group textarea::selection {
+  background: rgba(102, 126, 234, 0.3) !important;
+  color: #ffffff !important;
+}
+
+/* Autofill styling for dark mode */
+[data-theme="dark"] .form-group input:-webkit-autofill,
+[data-theme="dark"] .form-group input:-webkit-autofill:hover,
+[data-theme="dark"] .form-group input:-webkit-autofill:focus,
+[data-theme="dark"] .form-group input:-webkit-autofill:active {
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-box-shadow: 0 0 0 30px var(--input-bg) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  color: rgba(255, 255, 255, 0.95) !important;
+  background-color: var(--input-bg) !important;
+}
+
+/* Dark mode valid input styling */
+[data-theme="dark"] .form-group input.validation-valid,
+[data-theme="dark"] .form-group textarea.validation-valid {
+  background: rgba(40, 167, 69, 0.1) !important;
+  border-color: #28a745 !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Error state fixes for dark mode */
+[data-theme="dark"] .form-group input.ng-invalid.ng-touched,
+[data-theme="dark"] .form-group textarea.ng-invalid.ng-touched {
+  background: rgba(231, 76, 60, 0.1) !important;
+  border-color: #e74c3c !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+[data-theme="dark"] .form-group input.ng-invalid.ng-touched::placeholder,
+[data-theme="dark"] .form-group textarea.ng-invalid.ng-touched::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  color: var(--text-color) !important;
+}
+
+/* MOST AGGRESSIVE DARK MODE TEXT FIX - HIGHEST SPECIFICITY */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea,
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group textarea:focus,
+[data-theme="dark"] .form-group input:hover,
+[data-theme="dark"] .form-group textarea:hover,
+[data-theme="dark"] .form-group input.validation-invalid,
+[data-theme="dark"] .form-group textarea.validation-invalid,
+[data-theme="dark"] .form-group input.validation-valid,
+[data-theme="dark"] .form-group textarea.validation-valid,
+[data-theme="dark"] .form-group input.ng-invalid.ng-touched,
+[data-theme="dark"] .form-group textarea.ng-invalid.ng-touched,
+[data-theme="dark"] .form-group input.ng-valid.ng-touched,
+[data-theme="dark"] .form-group textarea.ng-valid.ng-touched {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: var(--input-bg) !important;
+  caret-color: #ffffff !important;
+}
+
+/* Force text selection color */
+[data-theme="dark"] .form-group input::selection,
+[data-theme="dark"] .form-group textarea::selection {
+  background-color: #667eea !important;
+  color: #ffffff !important;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+}
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Enhanced validation states */
+.validation-valid {
+  border-color: #28a745 !important;
+  box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2) !important;
+}
+
+.validation-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2) !important;
+}
+
+/* Dark mode validation states */
+[data-theme="dark"] .validation-valid {
+  border-color: #4ade80 !important;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.3) !important;
+}
+
+[data-theme="dark"] .validation-invalid {
+  border-color: #ff6b6b !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.3) !important;
+}
+
+/* Input footer and character counter */
+.input-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+.char-counter {
+  color: var(--text-color);
+  font-size: 11px;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.char-counter.warning {
+  color: var(--warning-color);
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Dark mode character counter */
+[data-theme="dark"] .char-counter {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="dark"] .char-counter.warning {
+  color: #ffe066;
+}
+
+/* Submit button enhancements */
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.submitting-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}

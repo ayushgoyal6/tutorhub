@@ -1,0 +1,558 @@
+/* Global Styles */
+@import './styles/sweetalert.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: var(--body-bg);
+  min-height: 100vh;
+  transition: var(--transition-smooth);
+}
+
+/* Color Variables - Light Theme (Default) */
+:root {
+  --primary-color: #667eea;
+  --primary-dark: #764ba2;
+  --secondary-color: #f093fb;
+  --accent-color: #4facfe;
+  --success-color: #26de81;
+  --success-dark: #20c997;
+  --danger-color: #fc5c65;
+  --error-color: #fc5c65;
+  --error-dark: #ee5a52;
+  --warning-color: #fed330;
+  --light-bg: #f8f9fa;
+  --dark-text: #2c3e50;
+  --border-color: #e0e6ed;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --body-bg: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+  --text-color: #333;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  /* Role colors for light mode */
+  --role-student-bg: #e3f2fd;
+  --role-student-color: #1976d2;
+  --role-student-border: #1976d2;
+  --role-teacher-bg: #f3e5f5;
+  --role-teacher-color: #7b1fa2;
+  --role-teacher-border: #7b1fa2;
+  --role-admin-bg: #fff3e0;
+  --role-admin-color: #e65100;
+  --role-admin-border: #e65100;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+  --primary-color: #667eea;
+  --primary-dark: #764ba2;
+  --secondary-color: #f093fb;
+  --accent-color: #4facfe;
+  --success-color: #26de81;
+  --success-dark: #20c997;
+  --danger-color: #fc5c65;
+  --error-color: #fc5c65;
+  --error-dark: #ee5a52;
+  --warning-color: #fed330;
+  --light-bg: #1a1a2e;
+  --dark-text: #e0e6ed;
+  --border-color: #34495e;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --body-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --text-color: rgba(255, 255, 255, 0.95);
+  --card-bg: #2c3e50;
+  --input-bg: #34495e;
+  /* Role colors for dark mode */
+  --role-student-bg: rgba(25, 118, 210, 0.2);
+  --role-student-color: #90caf9;
+  --role-student-border: #1976d2;
+  --role-teacher-bg: rgba(123, 31, 162, 0.2);
+  --role-teacher-color: #ce93d8;
+  --role-teacher-border: #7b1fa2;
+  --role-admin-bg: rgba(230, 81, 0, 0.2);
+  --role-admin-color: #ffcc80;
+  --role-admin-border: #e65100;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: var(--dark-text);
+}
+
+/* Dark mode typography improvements */
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 800;
+}
+
+/* Light mode typography improvements */
+[data-theme="light"] h1, 
+[data-theme="light"] h2, 
+[data-theme="light"] h3, 
+[data-theme="light"] h4, 
+[data-theme="light"] h5, 
+[data-theme="light"] h6 {
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+[data-theme="dark"] body {
+  font-weight: 500;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light mode body text */
+[data-theme="light"] body {
+  color: #333;
+  font-weight: 400;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+/* Button Base Styles */
+button {
+  font-family: inherit;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 12px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background: var(--accent-color);
+  color: white;
+  padding: 12px 24px;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: var(--success-color);
+  color: white;
+  padding: 12px 24px;
+}
+
+.btn-danger {
+  background: var(--danger-color);
+  color: white;
+  padding: 12px 24px;
+}
+
+/* Input Styles */
+input, textarea, select {
+  font-family: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: var(--transition-smooth);
+  background: var(--input-bg);
+  color: var(--text-color);
+}
+
+/* Dark mode placeholder fixes for all inputs */
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder,
+[data-theme="dark"] select::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  opacity: 1 !important;
+}
+
+/* Dark mode input text fixes for all inputs - MAXIMUM SPECIFICITY */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] input:hover,
+[data-theme="dark"] textarea:hover,
+[data-theme="dark"] select:hover,
+[data-theme="dark"] input.validation-invalid,
+[data-theme="dark"] input.validation-valid,
+[data-theme="dark"] textarea.validation-invalid,
+[data-theme="dark"] textarea.validation-valid {
+  color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Force text color for all input states globally */
+[data-theme="dark"] input::selection,
+[data-theme="dark"] textarea::selection,
+[data-theme="dark"] select::selection {
+  background: rgba(102, 126, 234, 0.3);
+  color: #ffffff !important;
+}
+
+/* Global autofill styling for dark mode - MAXIMUM SPECIFICITY */
+[data-theme="dark"] input:-webkit-autofill,
+[data-theme="dark"] input:-webkit-autofill:hover,
+[data-theme="dark"] input:-webkit-autofill:focus,
+[data-theme="dark"] input:-webkit-autofill:active,
+[data-theme="dark"] textarea:-webkit-autofill,
+[data-theme="dark"] textarea:-webkit-autofill:hover,
+[data-theme="dark"] textarea:-webkit-autofill:focus,
+[data-theme="dark"] textarea:-webkit-autofill:active {
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-box-shadow: 0 0 0 30px var(--input-bg) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Universal override for any input elements */
+[data-theme="dark"] * input,
+[data-theme="dark"] * textarea,
+[data-theme="dark"] * select {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 0 0 1px rgba(102, 126, 234, 0.3);
+  background: var(--input-bg);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Link Styles */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-spacing {
+  padding: 60px 20px;
+}
+
+.text-center { text-align: center; }
+.text-muted { color: #888; }
+.font-weight-bold { font-weight: 700; }
+.font-weight-semibold { font-weight: 600; }
+
+/* Enhanced Global Error & Warning Styles */
+.error, 
+.error-message,
+.validation-error,
+.validation-error-message {
+  color: #dc3545 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin: 8px 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  border-left: 4px solid #dc3545 !important;
+  background: rgba(220, 53, 69, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  animation: errorSlideIn 0.3s ease-out !important;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.15) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Warning specific styles */
+.warning,
+.warning-message {
+  color: #856404 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin: 8px 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  border-left: 4px solid #ffc107 !important;
+  background: rgba(255, 193, 7, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  animation: warningSlideIn 0.3s ease-out !important;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Success specific styles */
+.success,
+.success-message {
+  color: #155724 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin: 8px 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  border-left: 4px solid #28a745 !important;
+  background: rgba(40, 167, 69, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  animation: successSlideIn 0.3s ease-out !important;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.15) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Dark mode error styles */
+[data-theme="dark"] .error,
+[data-theme="dark"] .error-message,
+[data-theme="dark"] .validation-error,
+[data-theme="dark"] .validation-error-message {
+  color: #ff6b6b !important;
+  background: rgba(255, 107, 107, 0.15) !important;
+  border-left-color: #ff6b6b !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 2px 12px rgba(255, 107, 107, 0.25) !important;
+}
+
+/* Dark mode warning styles */
+[data-theme="dark"] .warning,
+[data-theme="dark"] .warning-message {
+  color: #ffe066 !important;
+  background: rgba(255, 224, 102, 0.15) !important;
+  border-left-color: #ffe066 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 2px 12px rgba(255, 224, 102, 0.25) !important;
+}
+
+/* Dark mode success styles */
+[data-theme="dark"] .success,
+[data-theme="dark"] .success-message {
+  color: #4ade80 !important;
+  background: rgba(74, 222, 128, 0.15) !important;
+  border-left-color: #4ade80 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 2px 12px rgba(74, 222, 128, 0.25) !important;
+}
+
+/* Enhanced icons for better visibility */
+.error::before,
+.error-message::before,
+.validation-error::before,
+.validation-error-message::before {
+  content: '❌' !important;
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+  animation: iconPulse 2s infinite !important;
+}
+
+.warning::before,
+.warning-message::before {
+  content: '⚠️' !important;
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+  animation: iconPulse 2s infinite !important;
+}
+
+.success::before,
+.success-message::before {
+  content: '✅' !important;
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+  animation: iconPulse 2s infinite !important;
+}
+
+/* Enhanced animations */
+@keyframes errorSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes warningSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes successSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.1); 
+  }
+}
+
+/* Hover effects */
+.error:hover,
+.error-message:hover,
+.validation-error:hover,
+.validation-error-message:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 16px rgba(220, 53, 69, 0.25) !important;
+  transition: all 0.3s ease !important;
+}
+
+.warning:hover,
+.warning-message:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 16px rgba(255, 193, 7, 0.25) !important;
+  transition: all 0.3s ease !important;
+}
+
+.success:hover,
+.success-message:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 16px rgba(40, 167, 69, 0.25) !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Dark mode utility improvements */
+[data-theme="dark"] .text-muted {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="dark"] button {
+  font-weight: 600;
+}
+
+[data-theme="dark"] input, 
+[data-theme="dark"] textarea, 
+[data-theme="dark"] select {
+  font-weight: 500;
+}
+
+/* Loading and Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}

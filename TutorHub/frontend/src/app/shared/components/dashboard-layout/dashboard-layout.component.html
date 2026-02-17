@@ -1,0 +1,30 @@
+<div class="dashboard-layout">
+  <div class="dashboard-header-container">
+    <div class="header-left">
+      <app-hamburger-menu 
+        [menuItems]="menuItems" 
+        [isOpen]="isMenuOpen"
+        (menuToggle)="onMenuToggle($event)"
+        (itemClick)="onMenuClick($event)"
+      />
+      <h1 class="dashboard-title">{{ dashboardTitle }}</h1>
+    </div>
+    <div class="header-right">
+      <span class="user-info">{{ user?.name }}</span>
+    </div>
+  </div>
+  
+  @if (showNav && navItems.length > 0) {
+    <app-dashboard-nav 
+      [navItems]="navItems" 
+      [activeTab]="activeNavTab"
+      (tabChange)="onNavTabChange($event)"
+    />
+  }
+
+  <main class="dashboard-main">
+    <ng-content />
+  </main>
+
+  <app-dashboard-footer />
+</div>

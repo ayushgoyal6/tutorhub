@@ -1,0 +1,29 @@
+<div class="hero-section">
+  <div class="hero-content">
+    <h2>Welcome to TutorHub</h2>
+    <p>Connect students with expert teachers for personalized learning</p>
+
+    @if (!isAuthenticated) {
+        <div class="hero-buttons">
+        <button (click)="goToSignup()" class="btn-primary">Get Started</button>
+        <button (click)="goToLogin()" class="btn-secondary">Login</button>
+      </div>
+    } @else {
+      <button (click)="navigateToDashboard()" class="btn-primary">Go to Dashboard</button>
+    }
+  </div>
+</div>
+
+<section class="features">
+  <h3>What We Offer</h3>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h4>For Students</h4>
+      <p>Browse courses from qualified teachers, send enrollment requests, and track your learning progress.</p>
+    </div>
+    <div class="feature-card">
+      <h4>For Teachers</h4>
+      <p>Create courses, manage student enrollments, and share your expertise with learners worldwide.</p>
+    </div>
+  </div>
+</section>

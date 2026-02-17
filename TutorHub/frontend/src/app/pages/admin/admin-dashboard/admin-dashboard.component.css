@@ -1,0 +1,1148 @@
+.admin-dashboard {
+  min-height: 100vh;
+  background: var(--body-bg);
+}
+
+/* Edit Profile Modal Overlay */
+.edit-profile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.edit-profile-modal {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+}
+
+.edit-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.edit-profile-header h2 {
+  margin: 0;
+  color: var(--dark-text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--input-bg);
+  color: var(--dark-text);
+}
+
+.edit-profile-content {
+  padding: 24px;
+}
+
+.dashboard-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dashboard-title {
+  margin: 0;
+  color: var(--dark-text);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-info {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.overview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.quick-actions h2 {
+  color: var(--dark-text);
+  margin: 0 0 24px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.action-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.action-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
+}
+
+.action-card .card-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Teacher Courses Section */
+.section-description {
+  color: var(--text-color);
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Accordion Styles */
+.teacher-courses-accordion,
+.student-enrollments-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordion-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-md);
+}
+
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.accordion-header:hover {
+  background: var(--input-bg);
+}
+
+.accordion-header.expanded {
+  background: var(--input-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.accordion-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+}
+
+.accordion-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.toggle-icon {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.accordion-header:hover .toggle-icon {
+  background: var(--primary-color);
+  color: white;
+  transform: scale(1.1);
+}
+
+.course-count,
+.enrollment-count {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--card-bg);
+}
+
+.accordion-content.expanded {
+  max-height: 2000px; /* Large enough to accommodate content */
+}
+
+.accordion-content .courses-info,
+.accordion-content .enrollments-info {
+  padding: 0 24px 24px 24px;
+}
+
+.teacher-courses-grid,
+.student-enrollments-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.teacher-course-card,
+.student-enrollment-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.teacher-course-card:hover,
+.student-enrollment-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-md);
+}
+
+.teacher-info,
+.student-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.teacher-info h3,
+.student-info h3 {
+  margin: 0 0 8px 0;
+  color: var(--dark-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.teacher-email,
+.student-email {
+  margin: 0 0 8px 0;
+  color: var(--text-color);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.teacher-role,
+.student-role {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.student-role {
+  background: linear-gradient(135deg, #26de81 0%, #20c997 100%);
+}
+
+.courses-info h4,
+.enrollments-info h4 {
+  margin: 0 0 16px 0;
+  color: var(--dark-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.courses-list,
+.enrollments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.course-item,
+.enrollment-item {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+}
+
+.course-item:hover,
+.enrollment-item:hover {
+  border-color: var(--primary-color);
+  background: var(--card-bg);
+}
+
+.course-name {
+  display: block;
+  font-weight: 600;
+  color: var(--dark-text);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.course-details,
+.enrollment-details {
+  display: block;
+  color: var(--text-color);
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+.enrollment-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.enrollment-status.approved {
+  background: linear-gradient(135deg, rgba(38, 222, 129, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+  color: var(--success-color);
+  border: 1px solid rgba(38, 222, 129, 0.2);
+}
+
+.enrollment-status.pending {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 152, 0, 0.1) 100%);
+  color: #ff9800;
+  border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.enrollment-status.rejected {
+  background: linear-gradient(135deg, rgba(252, 92, 101, 0.1) 0%, rgba(238, 90, 82, 0.1) 100%);
+  color: #fc5c65;
+  border: 1px solid rgba(252, 92, 101, 0.2);
+}
+
+@media (max-width: 768px) {
+  .teacher-courses-grid,
+  .student-enrollments-grid {
+    gap: 16px;
+  }
+  
+  .teacher-course-card,
+  .student-enrollment-card {
+    padding: 16px;
+  }
+  
+  .teacher-info,
+  .student-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .teacher-role,
+  .student-role {
+    align-self: flex-start;
+  }
+}
+
+.action-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--dark-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.action-card p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 14px;
+  opacity: 1;
+  line-height: 1.5;
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.setting-item {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.setting-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.setting-item:active {
+  transform: translateY(-2px) scale(1.01);
+  transition: all 0.1s ease;
+}
+
+.setting-item h3 {
+  margin: 0 0 8px 0;
+  color: var(--dark-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.setting-item p {
+  margin: 0 0 16px 0;
+  color: var(--text-color);
+  font-size: 14px;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 10px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--input-bg);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.section {
+  background: var(--card-bg);
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 35px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.section h2 {
+  color: var(--dark-text);
+  margin-top: 0;
+  margin-bottom: 28px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+  position: relative;
+}
+
+.section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section li {
+  padding: 16px 20px;
+  color: var(--text-color);
+  font-weight: 500;
+  line-height: 1.8;
+  font-size: 15px;
+  border-left: 3px solid transparent;
+  background: var(--card-bg);
+  margin-bottom: 12px;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section li:hover {
+  border-left-color: var(--primary-color);
+  background: var(--input-bg);
+  transform: translateX(8px);
+}
+
+.section li::before {
+  content: '✓';
+  color: var(--primary-color);
+  font-weight: 800;
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  color: var(--text-color);
+}
+
+.tab-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+/* Users List */
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.user-item {
+  padding: 22px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.user-item:hover {
+  border-color: var(--primary-color);
+  background: var(--input-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.user-info-card {
+  flex: 1;
+  min-width: 250px;
+}
+
+.user-info-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--dark-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.user-email {
+  margin: 4px 0;
+  color: var(--text-color);
+  opacity: 0.8;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.user-phone {
+  margin: 4px 0;
+  color: var(--text-color);
+  opacity: 0.8;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.user-role {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+}
+
+.role-student {
+  background: var(--role-student-bg);
+  color: var(--role-student-color);
+  border: 1px solid var(--role-student-border);
+}
+
+.role-teacher {
+  background: var(--role-teacher-bg);
+  color: var(--role-teacher-color);
+  border: 1px solid var(--role-teacher-border);
+}
+
+.role-admin {
+  background: var(--role-admin-bg);
+  color: var(--role-admin-color);
+  border: 1px solid var(--role-admin-border);
+}
+
+/* Dark mode role styles */
+[data-theme="dark"] .role-student {
+  background: var(--role-student-bg-dark);
+  color: var(--role-student-color-dark);
+  border: 1px solid var(--role-student-border-dark);
+}
+
+[data-theme="dark"] .role-teacher {
+  background: var(--role-teacher-bg-dark);
+  color: var(--role-teacher-color-dark);
+  border: 1px solid var(--role-teacher-border-dark);
+}
+
+[data-theme="dark"] .role-admin {
+  background: var(--role-admin-bg-dark);
+  color: var(--role-admin-color-dark);
+  border: 1px solid var(--role-admin-border-dark);
+}
+
+.user-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-view-courses {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--success-color) 0%, var(--success-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(38, 222, 129, 0.2);
+}
+
+.btn-view-courses:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(38, 222, 129, 0.3);
+}
+
+.btn-edit {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.btn-edit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-delete {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--error-color) 0%, var(--error-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(252, 92, 101, 0.2);
+}
+
+.btn-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(252, 92, 101, 0.3);
+}
+
+
+/* No Data Message */
+.no-data {
+  text-align: center;
+  color: var(--text-color);
+  opacity: 0.6;
+  padding: 50px 30px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 0 15px;
+    margin: 30px auto;
+  }
+
+  .section {
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+
+  .section h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .filter-tabs {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  .user-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .user-actions {
+    width: 100%;
+  }
+
+  .btn-view-courses,
+  .btn-edit,
+  .btn-delete {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 15px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .user-info {
+    font-size: 14px;
+  }
+
+  .btn-logout {
+    padding: 8px 16px;
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .dashboard-content {
+    padding: 0 10px;
+    margin: 20px auto;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .stat-card {
+    padding: 20px 16px;
+  }
+
+  .stat-card h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+  }
+
+  .section {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .filter-tabs {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .user-item {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .user-info-card h3 {
+    font-size: 16px;
+  }
+
+  .user-email {
+    font-size: 13px;
+  }
+
+  .user-phone {
+    font-size: 13px;
+  }
+
+  .user-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .btn-view-courses,
+  .btn-edit,
+  .btn-delete {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .section ul {
+    padding: 0;
+  }
+
+  .section li {
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .profile-card p {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-danger {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .no-data {
+    padding: 30px 20px;
+    font-size: 14px;
+  }
+}
+
+/* Dark mode styles for better visibility */
+[data-theme="dark"] .user-item {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .user-item:hover {
+  background: rgba(102, 126, 234, 0.15);
+  border-color: #667eea;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+}
+
+[data-theme="dark"] .user-info-card h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .user-info-card .user-email {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .user-info-card .user-phone {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .role-teacher {
+  background: rgba(123, 31, 162, 0.3);
+  color: #e9d5ff;
+  border: 1px solid rgba(123, 31, 162, 0.5);
+}
+
+[data-theme="dark"] .role-student {
+  background: rgba(25, 118, 210, 0.3);
+  color: #bfdbfe;
+  border: 1px solid rgba(25, 118, 210, 0.5);
+}
+
+[data-theme="dark"] .role-admin {
+  background: rgba(220, 38, 38, 0.3);
+  color: #fecaca;
+  border: 1px solid rgba(220, 38, 38, 0.5);
+}
+
+[data-theme="dark"] .teacher-info h3,
+[data-theme="dark"] .student-info h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .teacher-email,
+[data-theme="dark"] .student-email {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .teacher-role,
+[data-theme="dark"] .student-role {
+  background: rgba(123, 31, 162, 0.3);
+  color: #e9d5ff;
+  border: 1px solid rgba(123, 31, 162, 0.5);
+}
+
+[data-theme="dark"] .student-role {
+  background: rgba(38, 222, 129, 0.3);
+  color: #86efac;
+  border: 1px solid rgba(38, 222, 129, 0.5);
+}
+
+[data-theme="dark"] .course-name {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .course-details,
+[data-theme="dark"] .enrollment-details {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .action-card:hover {
+  background: rgba(102, 126, 234, 0.15);
+}
+
+[data-theme="dark"] .action-card h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .action-card p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .section h2 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .setting-item h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .setting-item p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .profile-card h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .profile-card p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .dashboard-title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .quick-actions h2 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .courses-info h4,
+[data-theme="dark"] .enrollments-info h4 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .no-data {
+  color: #cbd5e1;
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .tab-btn {
+  background: var(--input-bg);
+  color: #cbd5e1;
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .tab-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+[data-theme="dark"] .tab-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: transparent;
+}
+
+/* Dark mode accordion styles */
+[data-theme="dark"] .accordion-item {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .accordion-item:hover {
+  background: rgba(102, 126, 234, 0.15);
+  border-color: #667eea;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+}
+
+[data-theme="dark"] .accordion-header:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+[data-theme="dark"] .accordion-header.expanded {
+  background: rgba(102, 126, 234, 0.1);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .toggle-icon {
+  color: var(--primary-color);
+  background: rgba(102, 126, 234, 0.2);
+}
+
+[data-theme="dark"] .accordion-header:hover .toggle-icon {
+  background: var(--primary-color);
+  color: white;
+}
+
+[data-theme="dark"] .course-count,
+[data-theme="dark"] .enrollment-count {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}

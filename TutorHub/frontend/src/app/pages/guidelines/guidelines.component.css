@@ -1,0 +1,208 @@
+.page {
+  padding: 2rem 0;
+  min-height: 100vh;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.hero h2 {
+  color: var(--dark-text);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.guidelines-intro {
+  margin-bottom: 3rem;
+}
+
+.intro-card {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.intro-card i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.intro-card h3 {
+  margin-bottom: 1rem;
+}
+
+.guidelines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.guideline-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--primary-color);
+}
+
+.card-header {
+  margin-bottom: 1rem;
+}
+
+.card-header h3 {
+  color: var(--dark-text);
+  margin: 0;
+}
+
+.guideline-description {
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.rules-list i {
+  color: #28a745;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.code-of-conduct {
+  background: var(--light-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 3rem;
+}
+
+.code-of-conduct h3 {
+  color: var(--dark-text);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.conduct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.conduct-item {
+  display: flex;
+  gap: 1rem;
+}
+
+.conduct-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.conduct-icon.positive {
+  background: #28a745;
+}
+
+.conduct-icon.negative {
+  background: #dc3545;
+}
+
+.conduct-icon i {
+  color: white;
+  font-size: 1.2rem;
+}
+
+.conduct-content h4 {
+  color: var(--dark-text);
+  margin-bottom: 1rem;
+}
+
+.conduct-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.conduct-content li {
+  padding: 0.25rem 0;
+  color: var(--text-color);
+  position: relative;
+  padding-left: 1rem;
+}
+
+.conduct-content li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--text-color);
+}
+
+.consequences {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.consequences h3 {
+  color: var(--dark-text);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.consequences-content p {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.consequences-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.consequence-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--light-bg);
+  border-radius: 8px;
+}
+
+.consequence-item i {
+  color: #ffc107;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.consequence-item span {
+  color: var(--text-color);
+}

@@ -1,0 +1,89 @@
+/* Confirmation Dialog Styles */
+.transform {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Ensure dialog appears above everything */
+.fixed.inset-0 {
+  z-index: 9999 !important;
+}
+
+/* Animation for dialog appearance */
+.transform {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Focus styles for accessibility */
+button:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* Backdrop animation */
+.bg-opacity-50 {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Enhanced shadows for both themes */
+.shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Dark mode specific shadow enhancement */
+[data-theme="dark"] .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Force dialog background colors - MAXIMUM SPECIFICITY */
+app-confirmation-dialog .bg-white {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+app-confirmation-dialog .bg-gray-800 {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+/* Force text colors in dialog */
+app-confirmation-dialog .text-gray-900 {
+  color: #111827 !important;
+}
+
+app-confirmation-dialog .text-gray-600 {
+  color: #4b5563 !important;
+}
+
+app-confirmation-dialog .text-gray-300 {
+  color: #d1d5db !important;
+}
+
+app-confirmation-dialog .text-white {
+  color: #ffffff !important;
+}
+
+/* Override global styles for dialog buttons */
+app-confirmation-dialog button {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}

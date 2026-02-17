@@ -1,0 +1,687 @@
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--body-bg);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Dark mode OTP button fixes */
+[data-theme="dark"] .otp-btn {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+[data-theme="dark"] .otp-btn:disabled {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.demo-select {
+  margin-bottom: 25px;
+}
+
+.demo-select label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.demo-select select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text-color);
+  background: var(--input-bg);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.demo-select select:hover,
+.demo-select select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  outline: none;
+}
+
+.logo-header {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 20;
+  background: var(--card-bg);
+  padding: 12px 24px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.logo-header:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  background: var(--card-bg);
+}
+
+.logo {
+  color: var(--primary-color);
+  font-size: 28px;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  filter: none;
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+
+.logo:hover {
+  color: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.signup-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+.signup-card {
+  background: var(--card-bg);
+  padding: 50px 45px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  z-index: 10;
+  animation: slideInUp 0.5s ease-out;
+  border: 1px solid var(--border-color);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  text-align: center;
+  color: #667eea;
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  text-align: center;
+  color: var(--dark-text);
+  margin-bottom: 35px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--dark-text);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--input-bg);
+  color: var(--text-color) !important;
+  font-family: inherit;
+}
+
+input::placeholder,
+select::placeholder {
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+/* Dark mode placeholder fixes */
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] select::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 1;
+}
+
+/* Dark mode input text fixes - MOST SPECIFIC */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] .email-input-group input,
+[data-theme="dark"] .otp-input-group input,
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] .email-input-group input:focus,
+[data-theme="dark"] .otp-input-group input:focus,
+[data-theme="dark"] input:hover,
+[data-theme="dark"] select:hover,
+[data-theme="dark"] .email-input-group input:hover,
+[data-theme="dark"] .otp-input-group input:hover,
+[data-theme="dark"] input.validation-invalid,
+[data-theme="dark"] input.validation-valid,
+[data-theme="dark"] .email-input-group input.validation-invalid,
+[data-theme="dark"] .email-input-group input.validation-valid {
+  color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  background-color: var(--input-bg) !important;
+}
+
+/* Force text color for all input states including autofill */
+[data-theme="dark"] input::selection,
+[data-theme="dark"] select::selection,
+[data-theme="dark"] .email-input-group input::selection,
+[data-theme="dark"] .otp-input-group input::selection {
+  background: rgba(102, 126, 234, 0.3) !important;
+  color: #ffffff !important;
+}
+
+/* Autofill styling for dark mode - MOST SPECIFIC */
+[data-theme="dark"] input:-webkit-autofill,
+[data-theme="dark"] input:-webkit-autofill:hover,
+[data-theme="dark"] input:-webkit-autofill:focus,
+[data-theme="dark"] input:-webkit-autofill:active,
+[data-theme="dark"] .email-input-group input:-webkit-autofill,
+[data-theme="dark"] .email-input-group input:-webkit-autofill:hover,
+[data-theme="dark"] .email-input-group input:-webkit-autofill:focus,
+[data-theme="dark"] .email-input-group input:-webkit-autofill:active,
+[data-theme="dark"] .otp-input-group input:-webkit-autofill,
+[data-theme="dark"] .otp-input-group input:-webkit-autofill:hover,
+[data-theme="dark"] .otp-input-group input:-webkit-autofill:focus,
+[data-theme="dark"] .otp-input-group input:-webkit-autofill:active {
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-box-shadow: 0 0 0 30px var(--input-bg) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  color: rgba(255, 255, 255, 0.95) !important;
+  background-color: var(--input-bg) !important;
+}
+
+/* MOST AGGRESSIVE DARK MODE TEXT FIX - HIGHEST SPECIFICITY */
+[data-theme="dark"] .signup-container input,
+[data-theme="dark"] .signup-container select,
+[data-theme="dark"] .signup-container input:focus,
+[data-theme="dark"] .signup-container select:focus,
+[data-theme="dark"] .signup-container input:hover,
+[data-theme="dark"] .signup-container select:hover,
+[data-theme="dark"] .signup-container .email-input-group input,
+[data-theme="dark"] .signup-container .otp-input-group input,
+[data-theme="dark"] .signup-container .email-input-group input:focus,
+[data-theme="dark"] .signup-container .otp-input-group input:focus,
+[data-theme="dark"] .signup-container .email-input-group input:hover,
+[data-theme="dark"] .signup-container .otp-input-group input:hover,
+[data-theme="dark"] .signup-container input.validation-invalid,
+[data-theme="dark"] .signup-container select.validation-invalid,
+[data-theme="dark"] .signup-container input.validation-valid,
+[data-theme="dark"] .signup-container select.validation-valid,
+[data-theme="dark"] .signup-container input.ng-invalid.ng-touched,
+[data-theme="dark"] .signup-container select.ng-invalid.ng-touched,
+[data-theme="dark"] .signup-container input.ng-valid.ng-touched,
+[data-theme="dark"] .signup-container select.ng-valid.ng-touched {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: var(--input-bg) !important;
+  caret-color: #ffffff !important;
+}
+
+/* Force text selection color */
+[data-theme="dark"] .signup-container input::selection,
+[data-theme="dark"] .signup-container select::selection {
+  background-color: #667eea !important;
+  color: #ffffff !important;
+}
+
+/* Dark mode valid input styling */
+[data-theme="dark"] input.validation-valid,
+[data-theme="dark"] select.validation-valid {
+  background: rgba(40, 167, 69, 0.1) !important;
+  border-color: #28a745 !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Dark mode invalid input styling */
+[data-theme="dark"] input.ng-invalid.ng-touched,
+[data-theme="dark"] select.ng-invalid.ng-touched,
+[data-theme="dark"] input.validation-invalid,
+[data-theme="dark"] select.validation-invalid {
+  background: rgba(231, 76, 60, 0.2) !important;
+  border-color: #e74c3c !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+[data-theme="dark"] input.ng-invalid.ng-touched::placeholder,
+[data-theme="dark"] select.ng-invalid.ng-touched::placeholder,
+[data-theme="dark"] input.validation-invalid::placeholder,
+[data-theme="dark"] select.validation-invalid::placeholder {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--primary-color);
+  background: var(--card-bg);
+  color: var(--text-color) !important;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  color: var(--text-color) !important;
+}
+
+.password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input input {
+  flex: 1;
+  padding-right: 45px;
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.toggle-btn:hover {
+  color: var(--primary-dark);
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+  margin-top: 10px;
+}
+
+.signup-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(102, 126, 234, 0.4);
+}
+
+.signup-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.signup-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 25px;
+  color: var(--text-color);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.login-link a {
+  color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s;
+  letter-spacing: 0.3px;
+}
+
+.login-link a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .signup-container {
+    padding: 15px;
+  }
+
+  .logo-header {
+    top: 12px;
+    left: 16px;
+    padding: 10px 20px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .signup-card {
+    padding: 40px 30px;
+    max-width: 100%;
+  }
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  input, select {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .signup-btn {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  .login-link {
+    font-size: 13px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 10px;
+    min-height: calc(100vh - 20px);
+  }
+
+  .signup-card {
+    padding: 30px 20px;
+    border-radius: 12px;
+    max-width: 100%;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  input, select {
+    padding: 11px 12px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+
+  small {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  .password-input input {
+    padding-right: 40px;
+  }
+
+  .toggle-btn {
+    font-size: 12px;
+    padding: 6px;
+    right: 10px;
+  }
+
+  .signup-btn {
+    padding: 11px 14px;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+
+  .login-link {
+    font-size: 12px;
+    margin-top: 16px;
+  }
+}
+
+/* Theme toggle styling for signup page */
+.theme-toggle-login {
+  transform: scale(0.9);
+}
+
+/* OTP Specific Styles */
+.email-input-group {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.email-input-group input {
+  flex: 1;
+}
+
+.otp-btn {
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  min-width: 100px;
+}
+
+.otp-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+.otp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.otp-section {
+  background: rgba(102, 126, 234, 0.05);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.otp-input-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.otp-input-group input {
+  flex: 1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.verify-otp-btn {
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.verify-otp-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(40, 167, 69, 0.3);
+}
+
+.verify-otp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.otp-success {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 15px 0;
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.success-icon {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Responsive OTP styles */
+@media (max-width: 768px) {
+  .email-input-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .email-input-group input {
+    width: 100%;
+  }
+  
+  .otp-btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+  
+  .otp-input-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .otp-input-group input {
+    width: 100%;
+  }
+  
+  .verify-otp-btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+  
+  .otp-section {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .otp-btn {
+    font-size: 12px;
+    padding: 11px 14px;
+  }
+  
+  .verify-otp-btn {
+    font-size: 13px;
+    padding: 11px 14px;
+  }
+  
+  .otp-input-group input {
+    font-size: 16px;
+  }
+  
+  .otp-section {
+    padding: 12px;
+  }
+}

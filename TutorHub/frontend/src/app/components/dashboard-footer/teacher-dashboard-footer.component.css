@@ -1,0 +1,56 @@
+.dashboard-footer {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 0;
+  margin-top: auto;
+  font-size: 14px;
+}
+
+.teacher-footer {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-section h4 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer-section p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 13px;
+}
+
+.footer-section a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-section a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+}

@@ -1,0 +1,6 @@
+ <app-navbar *ngIf="shouldShowNavbar()" />
+ <router-outlet />
+ <app-footer *ngIf="shouldShowFooter()" />
+ <app-dashboard-footer *ngIf="shouldShowDashboardFooter()" />
+ <!-- Confirmation dialog container for global access -->
+ <app-confirmation-dialog-container />

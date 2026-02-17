@@ -1,0 +1,491 @@
+<div class="teacher-dashboard">
+  <div class="dashboard-header-container">
+    <div class="header-left">
+      <app-hamburger-menu 
+        [menuItems]="menuItems" 
+        [isOpen]="isMenuOpen"
+        (menuToggle)="isMenuOpen = $event"
+        (itemClick)="onMenuClick($event)"
+      />
+      <h1 class="dashboard-title">Teacher Dashboard</h1>
+    </div>
+    <div class="header-right">
+      <span class="user-info">{{ user?.name }}</span>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    @if (error) {
+      <div class="error-message">{{ error }}</div>
+    }
+
+    <!-- Edit Profile Section -->
+    @if (isEditingProfile) {
+      <section class="section">
+        <h2>Edit Your Profile</h2>
+        <app-profile-form
+          [userName]="user?.name || ''"
+          [userEmail]="user?.email || ''"
+          [userPhone]="user?.phone"
+          [isLoading]="isProfileLoading"
+          submitButtonText="Save Changes"
+          cancelButtonText="Cancel"
+          (submit)="updateProfile($event)"
+          (cancel)="cancelEditProfile()"
+        />
+      </section>
+    }
+
+    <!-- Overview Section -->
+    @if (currentSection === 'overview' && !isEditingProfile) {
+      <div class="overview-section">
+        <app-stats-grid [stats]="stats" [columns]="2" />
+        
+        <div class="quick-actions">
+          <h2>Quick Actions</h2>
+          <div class="action-cards">
+            <button class="action-card" (click)="currentSection = 'create-course'">
+              <div class="card-icon">➕</div>
+              <h3>Create Course</h3>
+              <p>Add a new course to your catalog</p>
+            </button>
+            <button class="action-card" (click)="currentSection = 'my-courses'">
+              <div class="card-icon">📚</div>
+              <h3>My Courses</h3>
+              <p>Manage your existing courses</p>
+            </button>
+            <button class="action-card" (click)="currentSection = 'enrollment-requests'">
+              <div class="card-icon">📋</div>
+              <h3>Requests</h3>
+              <p>Review enrollment requests</p>
+              @if (pendingRequests > 0) {
+                <span class="badge">{{ pendingRequests }}</span>
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Create Course Section -->
+    @if (currentSection === 'create-course') {
+      <section class="section">
+        <h2>{{ editingCourseId ? 'Edit Course' : 'Create New Course' }}</h2>
+      <form (ngSubmit)="createCourse()" class="create-course-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="subject">Course Subject *</label>
+            <input type="text" id="subject" placeholder="e.g. Mathematics, Physics, English" [(ngModel)]="subject" name="subject" required maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label for="fee">Course Fee (₹) *</label>
+            <input type="number" id="fee" placeholder="e.g. 5000" [(ngModel)]="fee" name="fee" required min="0" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mode">Teaching Mode *</label>
+            <select id="mode" [(ngModel)]="mode" name="mode" required>
+              <option value="">Select Mode</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="duration">Duration (weeks)</label>
+            <input type="number" id="duration" placeholder="e.g. 12" [(ngModel)]="duration" name="duration" min="1" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" [(ngModel)]="startDate" name="startDate" />
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate" [(ngModel)]="endDate" name="endDate" />
+          </div>
+        </div>
+        <div class="schedule-section">
+          <h3>Class Schedule</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="scheduleDays">Days *</label>
+              <select id="scheduleDays" [(ngModel)]="scheduleDays" name="scheduleDays" required>
+                <option value="">Select Days</option>
+                <option value="weekdays">Weekdays (Mon-Fri)</option>
+                <option value="weekends">Weekends (Sat-Sun)</option>
+                <option value="monday">Monday</option>
+                <option value="tuesday">Tuesday</option>
+                <option value="wednesday">Wednesday</option>
+                <option value="thursday">Thursday</option>
+                <option value="friday">Friday</option>
+                <option value="saturday">Saturday</option>
+                <option value="sunday">Sunday</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="scheduleTime">Time *</label>
+              <input type="time" id="scheduleTime" [(ngModel)]="scheduleTime" name="scheduleTime" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="durationPerClass">Duration per Class (hours)</label>
+            <input type="number" id="durationPerClass" placeholder="e.g. 1.5" [(ngModel)]="durationPerClass" name="durationPerClass" min="0.5" max="4" step="0.5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="description">Course Description</label>
+          <textarea id="description" placeholder="Describe your course, topics covered, prerequisites, etc." [(ngModel)]="description" name="description" maxlength="1000" rows="4"></textarea>
+        </div>
+        
+        <!-- WhatsApp Group Settings -->
+        <div class="whatsapp-section">
+          <h3>📱 WhatsApp Group Settings</h3>
+          <div class="whatsapp-groups-grid">
+            <div class="whatsapp-group-card">
+              <h4>🔓 Demo Group (Free Access)</h4>
+              <p>For demo classes and payment information</p>
+              <div class="form-group">
+                <label for="demoGroupName">Group Name</label>
+                <input type="text" id="demoGroupName" placeholder="e.g. Math Demo - Batch 2024" [(ngModel)]="demoGroupName" name="demoGroupName" />
+              </div>
+              <div class="form-group">
+                <label for="demoGroupLink">WhatsApp Invite Link *</label>
+                <input type="url" id="demoGroupLink" placeholder="https://chat.whatsapp.com/..." [(ngModel)]="demoGroupLink" name="demoGroupLink" />
+              </div>
+              <div class="form-group">
+                <label for="demoGroupDescription">Group Description</label>
+                <textarea id="demoGroupDescription" placeholder="Information about demo classes, schedule, etc." [(ngModel)]="demoGroupDescription" name="demoGroupDescription" rows="2"></textarea>
+              </div>
+            </div>
+            
+            <div class="whatsapp-group-card">
+              <h4>🔒 Approved Group (Paid Students Only)</h4>
+              <p>For enrolled students after payment verification</p>
+              <div class="form-group">
+                <label for="approvedGroupName">Group Name</label>
+                <input type="text" id="approvedGroupName" placeholder="e.g. Math Class - Batch 2024" [(ngModel)]="approvedGroupName" name="approvedGroupName" />
+              </div>
+              <div class="form-group">
+                <label for="approvedGroupLink">WhatsApp Invite Link *</label>
+                <input type="url" id="approvedGroupLink" placeholder="https://chat.whatsapp.com/..." [(ngModel)]="approvedGroupLink" name="approvedGroupLink" />
+              </div>
+              <div class="form-group">
+                <label for="approvedGroupDescription">Group Description</label>
+                <textarea id="approvedGroupDescription" placeholder="Information about live classes, materials, etc." [(ngModel)]="approvedGroupDescription" name="approvedGroupDescription" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="teacherPhone">Your WhatsApp Number</label>
+            <input type="tel" id="teacherPhone" placeholder="+91 98765 43210" [(ngModel)]="teacherPhone" name="teacherPhone" />
+            <small>Students will contact you on this number for WhatsApp group access</small>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-create">{{ editingCourseId ? 'Update Course' : 'Create Course' }}</button>
+          @if (editingCourseId) {
+            <button type="button" (click)="cancelEdit()" class="btn-cancel">Cancel</button>
+          }
+        </div>
+      </form>
+    </section>
+    }
+
+    <!-- My Courses Section -->
+    @if (currentSection === 'my-courses') {
+      <section class="section">
+        <div class="section-header">
+          <h2>Your Courses</h2>
+          <div class="search-container">
+            <input type="text" placeholder="Search courses..." [(ngModel)]="searchQuery" (input)="searchCourses()" class="search-input" />
+            <button class="btn-search" (click)="searchCourses()">🔍 Search</button>
+          </div>
+        </div>
+        @if (courses.length > 0) {
+          <div class="courses-list">
+            @for (course of filteredCourses; track course.id) {
+            <div class="course-item">
+              <div class="course-header">
+                <h3>{{ course.subject }}</h3>
+                <span class="fee">₹{{ course.fee }}</span>
+              </div>
+              <p class="description">{{ course.description }}</p>
+              <div class="course-details">
+                <span class="mode-badge" [class]="'mode-' + course.mode">{{ course.mode | uppercase }}</span>
+                @if (course.scheduleDays) {
+                  <span class="schedule-info">📅 {{ course.scheduleDays }}</span>
+                }
+                @if (course.scheduleTime) {
+                  <span class="time-info">🕐 {{ course.scheduleTime }}</span>
+                }
+                @if (course.durationPerClass) {
+                  <span class="duration-info">⏱️ {{ course.durationPerClass }}h/class</span>
+                }
+                @if (course.duration) {
+                  <span class="weeks-info">📚 {{ course.duration }} weeks</span>
+                }
+                @if (course.startDate) {
+                  <span class="date-info">Start: {{ course.startDate | date: 'shortDate' }}</span>
+                }
+                @if (course.endDate) {
+                  <span class="date-info">End: {{ course.endDate | date: 'shortDate' }}</span>
+                }
+              </div>
+              <div class="course-stats">
+                <span class="enrolled-count">👥 {{ course.enrolled_count || 0 }} students enrolled</span>
+              </div>
+              <div class="course-actions">
+                <button class="btn-edit" (click)="editCourse(course)">Edit Course</button>
+                <button class="btn-delete" (click)="deleteCourse(course.id)">Delete Course</button>
+                <button class="btn-manage" (click)="manageCourse(course.id)">Manage</button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="no-data">No courses created yet. Create your first course!</p>
+      }
+    </section>
+    }
+
+    <!-- Enrollment Requests Section -->
+    @if (currentSection === 'enrollment-requests') {
+      <section class="section">
+        <h2>Enrollment Requests</h2>
+      @if (enrollmentRequests.length > 0) {
+        <div class="requests-list">
+          @for (request of enrollmentRequests; track request.id) {
+            <div class="request-item">
+              <div>
+                <h3>{{ request.student_name }}</h3>
+                <p>Course: {{ request.subject }}</p>
+                <p>Email: {{ request.email }}</p>
+              </div>
+              <div class="actions">
+                <button (click)="approveRequest(request.id)" class="btn-approve">Approve</button>
+                <button (click)="rejectRequest(request.id)" class="btn-reject">Reject</button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="no-data">No pending enrollment requests.</p>
+      }
+    </section>
+    }
+
+    <!-- Settings Section -->
+    @if (currentSection === 'settings') {
+      <section class="section">
+        <h2>Settings</h2>
+        <div class="settings-content">
+          <div class="setting-item">
+            <h3>Account Settings</h3>
+            <p>Manage your account preferences and security settings.</p>
+            <button class="btn-secondary" (click)="openAccountSettings()">Account Settings</button>
+          </div>
+          <div class="setting-item">
+            <h3>🎨 Theme Settings</h3>
+            <p>Toggle between light and dark mode themes.</p>
+            <button class="btn-secondary" (click)="toggleTheme()">Toggle Theme</button>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Course Management Modal -->
+    @if (managingCourseId) {
+      <div class="modal-overlay" (click)="closeManageCourse()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h2>Manage Course - {{ getCourseById(managingCourseId)?.subject }}</h2>
+            <button class="modal-close" (click)="closeManageCourse()">×</button>
+          </div>
+          
+          <div class="modal-body">
+            <div class="course-info">
+              <h3>Course Details</h3>
+              <div class="course-details-grid">
+                <div class="detail-item">
+                  <span class="label">Subject:</span>
+                  <span class="value">{{ getCourseById(managingCourseId)?.subject }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Mode:</span>
+                  <span class="value">{{ getCourseById(managingCourseId)?.mode }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Fee:</span>
+                  <span class="value">₹{{ getCourseById(managingCourseId)?.fee }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Schedule:</span>
+                  <span class="value">{{ getCourseById(managingCourseId)?.scheduleDays }} at {{ getCourseById(managingCourseId)?.scheduleTime }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="enrolled-students">
+              <h3>Enrolled Students ({{ enrolledStudents.length }})</h3>
+              @if (enrolledStudents.length > 0) {
+                <div class="students-list">
+                  @for (student of enrolledStudents; track student.id) {
+                    <div class="student-card">
+                      <div class="student-info">
+                        <div class="student-avatar">
+                          {{ student.name.charAt(0).toUpperCase() }}
+                        </div>
+                        <div class="student-details">
+                          <h4>{{ student.name }}</h4>
+                          <p>{{ student.email }}</p>
+                          <p>Enrolled: {{ student.enrolledAt | date: 'mediumDate' }}</p>
+                        </div>
+                      </div>
+                      <div class="student-progress">
+                        <div class="progress-bar">
+                          <div class="progress-fill" [style.width.%]="student.progress"></div>
+                        </div>
+                        <span class="progress-text">{{ student.progress }}% Complete</span>
+                      </div>
+                      <div class="student-actions">
+                        <button class="btn-remove" (click)="removeStudent(student.id)">Remove</button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <p class="no-students">No students enrolled in this course yet.</p>
+              }
+            </div>
+
+            <div class="payment-verifications">
+              <h3>Payment Verifications</h3>
+              @if (paymentVerifications.length > 0) {
+                <div class="verifications-list">
+                  @for (verification of paymentVerifications; track verification.id) {
+                    <div class="verification-card">
+                      <div class="verification-info">
+                        <h4>{{ verification.student_name }}</h4>
+                        <p>Email: {{ verification.email }}</p>
+                        <p>Amount: ₹{{ verification.payment_amount }}</p>
+                        <p>Date: {{ verification.payment_date | date: 'mediumDate' }}</p>
+                        <p>UPI ID: {{ verification.upi_transaction_id || 'N/A' }}</p>
+                        <p>Status: <span class="status-badge" [class]="'status-' + verification.status">{{ verification.status }}</span></p>
+                        @if (verification.teacher_notes) {
+                          <p>Notes: {{ verification.teacher_notes }}</p>
+                        }
+                      </div>
+                      <div class="verification-actions">
+                        @if (verification.screenshot_path) {
+                          <button class="btn-view" (click)="viewPaymentScreenshot(verification.screenshot_path)">View Screenshot</button>
+                        }
+                        @if (verification.status === 'pending') {
+                          <button class="btn-approve" (click)="approvePayment(verification.id)" [disabled]="isProcessingPayment">
+                            @if (isProcessingPayment) {
+                              <span>Processing...</span>
+                            } @else {
+                              <span>Approve</span>
+                            }
+                          </button>
+                          <button class="btn-reject" (click)="rejectPayment(verification.id)" [disabled]="isProcessingPayment">
+                            @if (isProcessingPayment) {
+                              <span>Processing...</span>
+                            } @else {
+                              <span>Reject</span>
+                            }
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <p class="no-verifications">No payment verifications yet.</p>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Account Settings Section -->
+    @if (currentSection === 'account-settings') {
+      <section class="section">
+        <h2>Account Settings</h2>
+        @if (isEditingProfile) {
+          <app-profile-form
+            [userName]="user?.name || ''"
+            [userEmail]="user?.email || ''"
+            [userPhone]="user?.phone"
+            [isLoading]="isProfileLoading"
+            submitButtonText="Save Settings"
+            cancelButtonText="Cancel"
+            (submit)="updateProfile($event)"
+            (cancel)="cancelEditProfile()"
+          />
+        } @else {
+          <div class="settings-form">
+            <div class="form-section">
+              <h3>Personal Information</h3>
+              <div class="profile-info">
+                <p><strong>Full Name:</strong> {{ user?.name }}</p>
+                <p><strong>Email Address:</strong> {{ user?.email }}</p>
+                <p><strong>Phone Number:</strong> {{ user?.phone || 'Not provided' }}</p>
+                <p><strong>Role:</strong> {{ user?.role | uppercase }}</p>
+              </div>
+              <div class="form-actions">
+                <button class="btn-primary" (click)="isEditingProfile = true">Edit Information</button>
+                <button class="btn-secondary" (click)="currentSection = 'settings'">Back to Settings</button>
+              </div>
+            </div>
+            
+            <div class="form-section">
+              <h3>Email Preferences</h3>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" checked />
+                  <span>Course enrollment notifications</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked />
+                  <span>Student messages</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" />
+                  <span>Promotional offers</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="form-section">
+              <h3>Security Settings</h3>
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" class="form-input" />
+              </div>
+              <div class="form-actions">
+                <button class="btn-primary" (click)="sweetAlert.showToast('Password updated successfully', 'success', 'top-end', 3000)">Update Password</button>
+              </div>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+
+
+
+  </div>
+</div>

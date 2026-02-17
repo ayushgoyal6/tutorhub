@@ -1,0 +1,126 @@
+.terms-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.terms-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 20px;
+}
+
+.terms-header h1 {
+  color: var(--dark-text);
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.last-updated {
+  color: var(--text-color);
+  font-style: italic;
+  margin: 0;
+  opacity: 0.7;
+}
+
+.terms-content {
+  margin-bottom: 40px;
+}
+
+.terms-content section {
+  margin-bottom: 30px;
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.terms-content h2 {
+  color: var(--dark-text);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  border-left: 4px solid var(--primary-color);
+  padding-left: 15px;
+}
+
+.terms-content p, .terms-content li {
+  color: var(--text-color);
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+.terms-content ul {
+  margin: 15px 0;
+  padding-left: 25px;
+}
+
+.terms-content li {
+  margin-bottom: 8px;
+}
+
+.terms-content a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.terms-content a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.back-to-home {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+  background: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .terms-container {
+    padding: 20px 15px;
+  }
+  
+  .terms-header h1 {
+    font-size: 2rem;
+  }
+  
+  .terms-content section {
+    padding: 20px;
+  }
+  
+  .terms-content h2 {
+    font-size: 1.3rem;
+  }
+}
